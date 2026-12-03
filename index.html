@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <script>
+      (function () {
+        var meta = document.querySelector('meta[name="color-scheme"]');
+        var stored = null;
+        try {
+          stored = localStorage.getItem('sharan-portfolio-theme');
+        } catch (e) {}
+        var systemDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var theme = stored === 'light' || stored === 'dark' ? stored : (systemDark ? 'dark' : 'light');
+        document.documentElement.dataset.theme = theme;
+        if (meta) {
+          meta.setAttribute('content', stored === 'light' || stored === 'dark' ? stored : 'light dark');
+        }
+      })();
+    </script>
+
+    <title>Sharan N — Data Analyst, Python Developer &amp; Data Scientist</title>
+    <meta
+      name="description"
+      content="Portfolio of Sharan N — aspiring Data Analyst with a B.Sc. in Statistics and pursuing MCA, skilled in Python, SQL, Power BI, Tableau, Excel, and Machine Learning."
+    />
+    <meta name="author" content="Sharan N" />
+    <meta name="keywords" content="Sharan N, Data Analyst, Python Developer, Data Scientist, Power BI, SQL, Tableau, Statistics, Tiruchirappalli" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Sharan N — Data Analyst, Python Developer &amp; Data Scientist" />
+    <meta
+      property="og:description"
+      content="Turning Data Into Meaningful Decisions. Explore analytics dashboards, Python &amp; ML experience, and statistical background."
+    />
+
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230F172A'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='system-ui,sans-serif' font-weight='700' font-size='26' fill='%2360A5FA'%3ESN%3C/text%3E%3C/svg%3E"
+    />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
